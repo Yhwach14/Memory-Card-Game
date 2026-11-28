@@ -1,7 +1,5 @@
 # Memory Cards
 
-A memory card game built with React for learning purposes.
-
 Click every Pokémon card once. Click the same card twice and the round ends.
 
 ## Screenshot of the game:
