@@ -1,0 +1,243 @@
+:root {
+  --ink: #1b2340;
+  --sheet: #e8eef6;
+  --grid-line: #c9d6e8;
+  --highlight: #ffd23f;
+  --win: #7be0ad;
+  --lose: #ff7a9c;
+  --focus: #2d5bff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  color: var(--ink);
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.hint {
+  margin: 8px 0 0;
+  max-width: 34ch;
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+
+.stat {
+  min-width: 96px;
+  padding: 8px 14px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.stat-score {
+  background: var(--highlight);
+}
+
+.stat dt {
+  font-size: 0.9rem;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 10px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: hsl(var(--hue, 200) 80% 86%);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.card:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.card img {
+  width: 100%;
+  max-width: 128px;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+.card span {
+  text-transform: capitalize;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--highlight);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Loading and error */
+.status-message {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin: 20vh 16px 0;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+/* Round over dialog */
+.game-over {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(27, 35, 64, 0.6);
+}
+
+.game-over-panel {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: min(100%, 360px);
+  padding: 28px 24px;
+  text-align: center;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.game-over-panel[data-status='won'] {
+  background: var(--win);
+}
+
+.game-over-panel[data-status='lost'] {
+  background: var(--lose);
+}
+
+.game-over-panel h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.game-over-panel p {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .scoreboard {
+    width: 100%;
+  }
+
+  .stat {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .btn {
+    transition: none;
+  }
+}
